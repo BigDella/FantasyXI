@@ -1,6 +1,7 @@
 import { Router } from "express";
 import {
   getPaymentRequirement,
+  estimateLeagueEntryPathPaymentHandler,
   simulateDeposit,
   submitPayment,
   verifyPayment,
@@ -59,6 +60,11 @@ router.use(financialRateLimiter);
 router.use(idempotency);
 
 router.get("/requirement", getPaymentRequirement);
+router.get(
+  "/path-payment/estimate",
+  requirePermission(Permission.PAYMENT_MANAGE_OWN),
+  estimateLeagueEntryPathPaymentHandler
+);
 router.get(
   "/path-payment/quote",
   requirePermission(Permission.PAYMENT_MANAGE_OWN),

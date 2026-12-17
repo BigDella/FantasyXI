@@ -506,6 +506,7 @@ model League {
   seasons       LeagueSeason[]
   depositExceptions DepositException[]
   collusionFlags LeagueCollusionFlag[]
+  playoffBrackets PlayoffBracket[]
 
   @@index([status, isPrivate])
   @@index([entryFee])
