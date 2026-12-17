@@ -24,6 +24,8 @@ import {
   TransactionType,
   TransactionStatus,
   ChipType,
+  ChipPreset,
+  LeagueFormat,
   UserRole,
 } from "@prisma/client";
 import type {
@@ -44,6 +46,8 @@ export {
   TransactionType,
   TransactionStatus,
   ChipType,
+  ChipPreset,
+  LeagueFormat,
   UserRole,
 };
 
@@ -270,8 +274,12 @@ export interface CreateLeagueInput {
   endGameweekId: number;
   squadId: string; // Creator's initial squad
   scoringType?: ScoringType; // default CLASSIC
+  leagueFormat?: LeagueFormat; // default CLASSIC
   scoringConfig?: LeagueScoringConfig;
   scoringPreset?: ScoringPreset;
+  chipPreset?: ChipPreset;
+  chipConfig?: unknown;
+  waiverBudget?: number;
   isPrivate?: boolean; // default false: private leagues are invitation-only
   squadBudget?: number; // private league only: custom squad budget in £m
   maxPlayersPerClub?: number; // private league only: custom per-club player limit
@@ -279,6 +287,11 @@ export interface CreateLeagueInput {
   maxBuyIn?: number; // private leagues only: deposits must prove a stake <= maxBuyIn (USDC)
   payoutPreset?: "standard" | "winner-takes-all" | "top-five" | "custom";
   customPrizeSplitsBps?: number[];
+}
+
+export interface UpdateLeagueChipPresetInput {
+  chipPreset: ChipPreset;
+  chipConfig?: unknown;
 }
 
 export interface CreateLeagueTierGroupInput {
