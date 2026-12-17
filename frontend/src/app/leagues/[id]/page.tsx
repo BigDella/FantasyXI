@@ -20,9 +20,13 @@ import { HistoricalStandingsScrubber, type CompletedGameweek } from "@/component
 import { StandingsExportMenu } from "@/components/leagues/StandingsExportMenu";
 import { LeagueChat } from "@/components/chat/LeagueChat";
 <<<<<<< HEAD
+import { ActivityFeed } from "@/components/league/ActivityFeed";
+=======
+<<<<<<< HEAD
 import { CommissionerPanel } from "@/components/league/CommissionerPanel";
 =======
 import { DisputeReview } from "@/components/league/DisputeReview";
+>>>>>>> origin/main
 >>>>>>> origin/main
 import { PrizeCalculator } from "@/components/leagues/PrizeCalculator";
 import { PaymentModal } from "@/components/leagues/PaymentModal";
@@ -669,6 +673,9 @@ export default function LeagueDetailPage({
             </ErrorBoundary>
           </div>
 
+<<<<<<< HEAD
+          {user && (isMember || isCreator) && <ActivityFeed leagueId={league.id} />}
+=======
           <ErrorBoundary
             name="LeagueFormTable"
             fallbackTitle="Form table encountered an error"
@@ -676,6 +683,7 @@ export default function LeagueDetailPage({
           >
             <MiniLeagueFormTable leagueId={league.id} currentUserId={user?.id} />
           </ErrorBoundary>
+>>>>>>> origin/main
 
           {user && (isMember || isCreator) && (
             <ErrorBoundary

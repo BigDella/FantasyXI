@@ -37,6 +37,7 @@ import { primaryReads } from "../middleware/readConsistency.js";
 import { getChatMessages, postChatMessage, updateChatMessage } from "../controllers/chat.controller.js";
 import { requireDepositRangeProof } from "../middleware/depositRangeProof.js";
 
+import { leagueActivity } from "../services/league/activityFeedService.js";
 import { getRivalry, RivalryError } from "../services/league/rivalryService.js";
 import { leagueSettings } from "../services/league/leagueSettingsService.js";
 import { disputeReview } from "../services/league/commissionerEscrowService.js";
@@ -146,6 +147,9 @@ router.post(
   leagueInviteRateLimiter,
   inviteLeagueMemberByEmail
 );
+
+// Activity feed: post-deadline transfers and chips (members and creator, #587)
+router.get("/:leagueId/activity", requireAuth, leagueActivity);
 
 // Commissioner dispute review and escrow status (creator only, #590)
 router.get("/:leagueId/dispute-review", primaryReads, requireAuth, disputeReview);
