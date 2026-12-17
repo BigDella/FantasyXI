@@ -37,6 +37,7 @@ import { primaryReads } from "../middleware/readConsistency.js";
 import { getChatMessages, postChatMessage, updateChatMessage } from "../controllers/chat.controller.js";
 import { requireDepositRangeProof } from "../middleware/depositRangeProof.js";
 
+import { getRivalry, RivalryError } from "../services/league/rivalryService.js";
 import { leagueSettings } from "../services/league/leagueSettingsService.js";
 import { disputeReview } from "../services/league/commissionerEscrowService.js";
 
@@ -58,6 +59,19 @@ router.post(
   requirePermission(Permission.LEAGUE_JOIN),
   acceptLeagueInvitation
 );
+
+// GET /api/v1/leagues/rivalry/:opponentId (Protected: career record across shared leagues, #595)
+router.get("/rivalry/:opponentId", requireAuth, async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await getRivalry(req.user!.id, String(req.params.opponentId)) });
+  } catch (error) {
+    if (error instanceof RivalryError) {
+      res.status(error.status).json({ success: false, message: error.message });
+      return;
+    }
+    next(error);
+  }
+});
 
 // GET /api/v1/leagues/:id (Public: view league details; invite code only for creator)
 router.get("/:id", optionalAuth, getLeagueById);
