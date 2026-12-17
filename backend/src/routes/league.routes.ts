@@ -34,9 +34,10 @@ import { Permission, UserRole } from "../types/index.js";
 import { authenticatedRateLimiter, mutationRateLimiter } from "../middleware/rateLimiter.js";
 import { leagueInviteRateLimiter } from "../middleware/leagueInviteRateLimiter.js";
 import { primaryReads } from "../middleware/readConsistency.js";
-import { getChatMessages, postChatMessage } from "../controllers/chat.controller.js";
+import { getChatMessages, postChatMessage, updateChatMessage } from "../controllers/chat.controller.js";
 import { requireDepositRangeProof } from "../middleware/depositRangeProof.js";
 
+import { leagueSettings } from "../services/league/leagueSettingsService.js";
 import { disputeReview } from "../services/league/commissionerEscrowService.js";
 
 const router = Router();
@@ -141,6 +142,12 @@ router.post("/:leagueId/dispute-review/:disputeId/notes", requireAuth, mutationR
 // Real-time delivery: WebSocket at /api/v1/leagues/:leagueId/chat/ws (see realtime/chatSocketServer.ts)
 router.get("/:leagueId/chat/messages", primaryReads, requireAuth, getChatMessages);
 router.post("/:leagueId/chat/messages", requireAuth, postChatMessage);
+router.post("/:leagueId/chat/messages/:messageId/reactions", requireAuth, updateChatMessage);
+router.put("/:leagueId/chat/messages/:messageId/pin", requireAuth, updateChatMessage);
+
+// Commissioner settings (creator only, #589 / #596)
+router.get("/:leagueId/settings", primaryReads, requireAuth, requirePermission(Permission.LEAGUE_MANAGE_OWN), leagueSettings);
+router.patch("/:leagueId/settings", requireAuth, mutationRateLimiter, requirePermission(Permission.LEAGUE_MANAGE_OWN), leagueSettings);
 
 // ============================================================
 // Financial & Stellar Escrow Routes
