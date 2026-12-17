@@ -48,6 +48,8 @@ import {
 import { createConnectionLeakDetector } from "./services/monitoring/connectionLeakDetector.js";
 import { startSessionStreamSubscriber, stopSessionStreamSubscriber } from "./services/auth/sessionStreamSync.js";
 import { outboxRelayWorker } from "./services/outbox/outboxRelayWorker.js";
+import { fplTrackingDaemon } from "./workers/fplTrackingDaemon.js";
+import { injuryAlertService } from "./services/notifications/injuryAlertService.js";
 import {
   createStellarLedgerTelemetryExporter,
   type StellarLedgerTelemetryExporter,
@@ -279,6 +281,10 @@ async function startServer(): Promise<void> {
     stellarLedgerTelemetry.start();
   }
   await eventFanout.start();
+  if (process.env.DATABASE_URL && process.env.FPL_TRACKING_ENABLED !== "false") {
+    injuryAlertService.start();
+    fplTrackingDaemon.start();
+  }
   chatAdapter = await initRedisChat();
   await apolloServer.start();
   app.use(
@@ -382,6 +388,8 @@ process.on("SIGTERM", () => {
   stellarStream?.stop();
   stellarLedgerTelemetry?.stop();
   outboxRelayWorker.stop();
+  injuryAlertService.stop();
+  fplTrackingDaemon.stop();
   // Persist buffered financial audit entries before exiting
   stopJobQueue()
     .finally(() => transactionCoordinator.stop())

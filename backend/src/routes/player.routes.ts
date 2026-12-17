@@ -5,6 +5,7 @@ import {
   getPlayerOwnershipStats,
   getOwnershipAndCaptaincyStats,
   batchPlayerStats,
+  comparePlayers,
   getPlayerAnalytics,
   getMarketTrends,
   getPlayerXPProjection,
@@ -26,6 +27,9 @@ router.get("/stats/ownership", getOwnershipAndCaptaincyStats);
 
 // GET /api/v1/players/market-trends
 router.get("/market-trends", getMarketTrends);
+
+// GET /api/v1/players/compare?ids=1,2,3,4 (2-4 players across 12 metrics)
+router.get("/compare", comparePlayers);
 
 // GET /api/v1/players/xp-projections (bulk gameweek projections; keep before /:id)
 router.get("/xp-projections", getGameweekXPProjections);
